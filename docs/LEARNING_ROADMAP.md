@@ -40,15 +40,13 @@ Every architectural decision and technical mechanism must be researched, discuss
 
 ## Phase 3: Detailed Engine & Protocol Deep-Dives (UPCOMING DISCUSSIONS)
 Before writing application code, we will discuss and study:
-1. **VN Text Extraction & Hooking**:
+1. **Automated Character Skin & Sprite Modding** (In Progress)
+   - 2D Sprite Profiler: Grid cell math $W_{\text{cell}} = W_{\text{total}}/C$, alpha bounding boxes.
+   - 3D Model Pipeline: Tripo 3D / Meshy AI REST APIs, texture re-baking, safe injection.
+2. **REMINDER - Point 2**: VN Font Auto-Replacement & Shift-JIS Encoding (To be discussed immediately after Character Skin Modding).
+3. **VN Live Memory Hooking vs File Extraction**:
    - How Textractor / TextHook plugins intercept text in Win32 memory addresses.
    - File extraction vs live memory hooking for each VN engine.
-2. **Manga OCR & Multimodal Translation Prompt Engineering**:
-   - Designing optimal bounding box prompts for LLM vision APIs.
-   - Minimizing token cost and latency with batching.
-3. **Sprite Profiler & Sheet Re-Assembler Algorithms**:
-   - Algorithmic detection of repeating grid frames in unknown sprite sheets.
-   - Direct integration endpoints for Tripo 3D and Meshy AI.
 
 ---
 
