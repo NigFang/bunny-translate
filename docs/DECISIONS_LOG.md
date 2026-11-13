@@ -73,3 +73,19 @@ All major technical, architectural, and design choices made for **Bunny Translat
   - Instant reading startup (no 60-second full-chapter wait times).
   - Perfect API payload compliance and drastically reduced token drop rate.
   - Full user privacy and zero server infrastructure costs.
+
+---
+
+### [ADR-006] Zero-Friction Title Search + Embedded Ad-Blocked Browser + Bunny Glass
+* **Date:** 2026-11-13
+* **Status:** Accepted
+* **Context:** Requiring users to find raw URLs or copy-paste links creates unnecessary friction. Furthermore, raw comic websites are flooded with aggressive pop-ups, redirects, and malware ads.
+* **Decision:**
+  1. The user only enters the title of the Manga or Manhwa.
+  2. The backend resolves the title aliases, aggregates raw chapters, and displays a clean chapter picker.
+  3. Reading happens inside an integrated, sandboxed **Tauri WebView2 browser** equipped with a native Rust adblock engine (EasyList/AdGuard rules).
+  4. **Bunny Glass** directly hooks the DOM/network image stream to inject synchronized English overlays at 60 FPS.
+* **Consequences:**
+  - 1-click reading directly from a search query.
+  - Complete elimination of pop-ups, redirects, and toxic ad scripts.
+  - Zero scraping friction; superior 60 FPS scrolling synchronization.

@@ -99,3 +99,22 @@ User Action: "Open Chapter 05"
 ### Approach B: Clean Inpainting Export (Optional)
 - For users archiving offline `.cbz` files.
 - Uses local background texture reconstruction + high-resolution typesetting.
+
+
+---
+
+## 6. Zero-Friction "Title-Only" Search & Streaming Flow
+
+### User Experience Architecture
+1. **Search Input**: The user simply types the title (e.g., *"Solo Leveling"* or *"One Piece"*). No URLs, no manual scraping.
+2. **Universal Title Resolver**:
+   - Resolves English, Romaji, and native Korean/Japanese titles via AniList GraphQL & MangaDex v2 APIs.
+   - Fetches cover art, synopsis, and lists all available chapters.
+3. **Automated Raw Aggregation**:
+   - Identifies untranslated raw chapters.
+4. **Ad-Blocked Embedded Viewer**:
+   - Launches an isolated Tauri WebView2 container with built-in Rust adblock engine (uBlock/EasyList rules).
+   - Eliminates 100% of malicious redirects, popups, and banner ads.
+5. **Integrated Bunny Glass**:
+   - Directly intercepts image elements from the DOM/network stream.
+   - Injects synchronized, hoverable English dialogue overlays into the speech bubbles at 60 FPS.
