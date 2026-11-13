@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+target/
+__pycache__/
+*.pyc
+
+# Local cache & data
+storage/cache.db
+storage/cache.db-wal
+storage/cache.db-shm
+Library/
+logs/
+*.log
+
+# Sensitive / Secrets
+.env
+*.bin
+*.key
+
+# Build artifacts
+dist/
+build/
+*.exe
+*.dll
+
+# OS files
+.DS_Store
+Thumbs.db
