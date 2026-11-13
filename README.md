@@ -19,6 +19,7 @@ All design discussions, reverse engineering findings, and module specifications 
 
 ### GitHub Repository Documentation
 - [docs/RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md](docs/RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md) – Deep forensic analysis of RuneTranslate architecture, sidecar runtimes, and reverse engineering discoveries.
+- [docs/MANGA_MANHWA_PIPELINE.md](docs/MANGA_MANHWA_PIPELINE.md) – Manga/Manhwa vision pipeline: micro-batching, progressive pre-fetching, seam stitching, and dynamic reader overlays.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – Tauri v2 + Rust `rt_core` architecture, memory budget, and process boundary model.
 - [docs/DECISIONS_LOG.md](docs/DECISIONS_LOG.md) – Architectural choices, rationale, and discarded alternatives.
 - [docs/MODULES_SPECIFICATION.md](docs/MODULES_SPECIFICATION.md) – Specifications for Source Finder (A), VN Engine (B), and Manga Vision (C).

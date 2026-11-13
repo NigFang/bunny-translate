@@ -57,3 +57,19 @@ All major technical, architectural, and design choices made for **Bunny Translat
 * **Decision:** Follow a strict two-stage process:
   1. *Discussion & Learning:* Fully study the formats, protocols, APIs, and mathematical constraints first.
   2. *Action on Command:* Code and execute only once the architecture is confirmed and commanded.
+
+---
+
+### [ADR-005] Manga/Manhwa Pipeline: Micro-Batching, Progressive Streaming & Dynamic Overlays
+* **Date:** 2026-11-13
+* **Status:** Accepted
+* **Context:** A naive approach of uploading 50-80 raw manhwa slice images at once to an LLM triggers request payload limits, high token latency, and spatial hallucination. In addition, serving translated copyrighted content on a public web server creates severe legal liabilities and bandwidth costs.
+* **Decision:**
+  1. **Local Desktop Architecture**: The pipeline runs 100% inside the desktop client (Tauri). No central website hosting, zero DMCA liability, zero server bills.
+  2. **Micro-Batching (3–4 slices)**: Images are chunked and parallelized across concurrent async workers with seam-buffer stitching to catch cut bubbles.
+  3. **Progressive Pre-fetching**: Pages 1 & 2 are translated in ~1.5s for instant reading; background workers pre-translate upcoming pages ahead of user scroll.
+  4. **Dynamic Interactive Overlay**: Renders clean HTML/CSS dialogue boxes over speech bubbles with bi-directional hover inspection (Korean/Japanese raw vs English) and inline typing corrections.
+* **Consequences:**
+  - Instant reading startup (no 60-second full-chapter wait times).
+  - Perfect API payload compliance and drastically reduced token drop rate.
+  - Full user privacy and zero server infrastructure costs.
