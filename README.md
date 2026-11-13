@@ -18,6 +18,7 @@ A lightweight, modular, and privacy-first Windows desktop application built for 
 All design discussions, reverse engineering findings, and module specifications are continuously synced across Git and Notion:
 
 ### GitHub Repository Documentation
+- [docs/OPEN_SOURCE_REFERENCES.md](docs/OPEN_SOURCE_REFERENCES.md) – Vetted open-source repositories catalog (AdBlock, OCR, scrapers, VN unpackers, and modding runtimes).
 - [docs/RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md](docs/RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md) – Deep forensic analysis of RuneTranslate architecture, sidecar runtimes, and reverse engineering discoveries.
 - [docs/MANGA_MANHWA_PIPELINE.md](docs/MANGA_MANHWA_PIPELINE.md) – Manga/Manhwa vision pipeline: micro-batching, progressive pre-fetching, seam stitching, and dynamic reader overlays.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – Tauri v2 + Rust `rt_core` architecture, memory budget, and process boundary model.
