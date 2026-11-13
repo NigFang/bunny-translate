@@ -14,7 +14,7 @@ Every architectural decision and technical mechanism must be researched, discuss
 - [x] **RuneTranslate Deep Study**:
   - Studied architecture: Tauri v2 desktop frontend + Rust `rt_core` backend.
   - Analyzed sidecar architecture: `resources/` sidecars, local SQLite storage, token masking translation, Win32 click-through overlay (`WS_EX_TRANSPARENT`).
-  - Recorded detailed learnings in workspace memory artifacts.
+  - Recorded in [docs/RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md](RUNETRANSLATE_REVERSE_ENGINEERING_STUDY.md).
 
 ---
 
