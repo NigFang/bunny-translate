@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunny Translate - Interactive Reader Demo</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card-bg: #1a1d27;
+      --accent: #ff6584;
+      --accent-light: #ff8fa3;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --bubble-bg: rgba(255, 255, 255, 0.95);
+      --bubble-text: #0f172a;
+      --border: #2e3648;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Toolbar */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 29, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .stream-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #282f42;
+      border-color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Reader Container (Continuous Webtoon Scroll) */
+    .reader-scroll-container {
+      width: 100%;
+      max-width: 760px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .manhwa-slice {
+      position: relative;
+      width: 100%;
+      background: #141721;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    /* Canvas Panel Mockup */
+    .mock-panel {
+      width: 100%;
+      height: 900px;
+      background: linear-gradient(180deg, #1e2433 0%, #171b26 50%, #0d1017 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .panel-art-hint {
+      color: rgba(255,255,255,0.15);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Dynamic Speech Bubble Overlay */
+    .bubble-overlay {
+      position: absolute;
+      background: var(--bubble-bg);
+      color: var(--bubble-text);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.2s ease;
+      z-index: 10;
+    }
+
+    .bubble-overlay:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    .bubble-overlay.flipped {
+      background: #0f172a;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    .bubble-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+    .bubble-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+
+    /* SFX Tooltip */
+    .sfx-overlay {
+      position: absolute;
+      background: rgba(255, 101, 132, 0.85);
+      color: #fff;
+      font-weight: 800;
+      font-style: italic;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transform: rotate(-5deg);
+      font-size: 0.9rem;
+      box-shadow: 0 3px 10px rgba(255, 101, 132, 0.4);
+      cursor: pointer;
+    }
+
+    .info-footer {
+      max-width: 760px;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge">
+      <span>🐰 Bunny Translate</span>
+      <span style="font-size: 0.75rem; background: rgba(255,101,132,0.15); padding: 3px 8px; border-radius: 12px;">Reader Engine</span>
+    </div>
+
+    <div class="stream-status">
+      <div class="pulse-dot"></div>
+      <span>Page 1 & 2 Ready (1.2s) • Pages 3–5 Pre-fetching in background</span>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn active" id="btnModeWebtoon">Scroll (Manhwa)</button>
+      <button class="btn" id="btnModeManga">RTL Page (Manga)</button>
+      <button class="btn" id="btnToggleAll">Raw / Trans</button>
+    </div>
+  </header>
+
+  <div class="reader-scroll-container" id="readerContainer">
+    <!-- Slice 1 -->
+    <div class="manhwa-slice" style="height: 800px;">
+      <div class="mock-panel" style="height: 100%;">
+        <div class="panel-art-hint">Panel 1: The Awakening</div>
+
+        <!-- Speech Bubble 1 -->
+        <div class="bubble-overlay" style="top: 15%; left: 22%; width: 230px;" data-raw="네가 진짜 그 사람이야?" data-trans="Are you really that person?">
+          <div class="bubble-text">Are you really that person?</div>
+          <div class="bubble-badge">Click to toggle Raw Korean</div>
+        </div>
+
+        <!-- Thought Bubble 2 -->
+        <div class="bubble-overlay" style="top: 48%; left: 45%; width: 250px; border-radius: 30px;" data-raw="설마... 그럴 리가 없는데." data-trans="No way... That can't be possible.">
+          <div class="bubble-text">No way... That can't be possible.</div>
+          <div class="bubble-badge">Click to toggle Raw Korean</div>
+        </div>
+
+        <!-- Action SFX -->
+        <div class="sfx-overlay" style="top: 78%; left: 32%;" title="Original: 쿵!">
+          *THUMP!* (쿵!)
+        </div>
+      </div>
+    </div>
+
+    <!-- Slice 2 (Simulated continuous slice) -->
+    <div class="manhwa-slice" style="height: 800px; border-top: 1px dashed rgba(255,255,255,0.1);">
+      <div class="mock-panel" style="height: 100%;">
+        <div class="panel-art-hint">Panel 2: Revelation</div>
+
+        <!-- Speech Bubble 3 -->
+        <div class="bubble-overlay" style="top: 20%; left: 30%; width: 270px;" data-raw="내가 기다려온 순간이 드디어 왔어." data-trans="The moment I've been waiting for has finally arrived.">
+          <div class="bubble-text">The moment I've been waiting for has finally arrived.</div>
+          <div class="bubble-badge">Click to toggle Raw Korean</div>
+        </div>
+
+        <!-- Speech Bubble 4 -->
+        <div class="bubble-overlay" style="top: 55%; left: 20%; width: 240px;" data-raw="이제 모든 게 시작된다." data-trans="Now, everything begins.">
+          <div class="bubble-text">Now, everything begins.</div>
+          <div class="bubble-badge">Click to toggle Raw Korean</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-footer">
+    💡 <strong>Dynamic Interactive Overlay in Action</strong>: Try clicking on any speech bubble above to instantly toggle between the original raw Korean text and the English translation. Notice that no background inpainting lag is required!
+  </div>
+
+  <script>
+    // Bubble Click Toggle Interaction
+    document.querySelectorAll('.bubble-overlay').forEach(bubble => {
+      let isRaw = false;
+      bubble.addEventListener('click', () => {
+        isRaw = !isRaw;
+        const textElem = bubble.querySelector('.bubble-text');
+        const badgeElem = bubble.querySelector('.bubble-badge');
+        
+        if (isRaw) {
+          bubble.classList.add('flipped');
+          textElem.textContent = bubble.getAttribute('data-raw');
+          badgeElem.textContent = 'RAW KOREAN (Click to translate)';
+        } else {
+          bubble.classList.remove('flipped');
+          textElem.textContent = bubble.getAttribute('data-trans');
+          badgeElem.textContent = 'Click to toggle Raw Korean';
+        }
+      });
+    });
+
+    // Global Toggle All Button
+    let allRaw = false;
+    document.getElementById('btnToggleAll').addEventListener('click', () => {
+      allRaw = !allRaw;
+      document.querySelectorAll('.bubble-overlay').forEach(bubble => {
+        const textElem = bubble.querySelector('.bubble-text');
+        const badgeElem = bubble.querySelector('.bubble-badge');
+        if (allRaw) {
+          bubble.classList.add('flipped');
+          textElem.textContent = bubble.getAttribute('data-raw');
+          badgeElem.textContent = 'RAW KOREAN';
+        } else {
+          bubble.classList.remove('flipped');
+          textElem.textContent = bubble.getAttribute('data-trans');
+          badgeElem.textContent = 'TRANSLATED ENGLISH';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
