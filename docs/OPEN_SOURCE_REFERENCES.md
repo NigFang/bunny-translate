@@ -56,3 +56,17 @@ This catalog documents open-source projects, libraries, and frameworks evaluated
 To maintain the core rule of **zero bloat and <70 MB idle RAM**:
 1. **Core Application**: Ships with only the native Rust backend, Svelte UI, and `adblock-rust` compiled into a single clean executable.
 2. **Sidecar Runtimes**: Stored in a remote manifest; downloaded only when the user explicitly requests an operation on a matching game engine or offline task.
+
+
+---
+
+## 7. Model & Sprite Inspection Toolkit (Finalized)
+
+The following toolkit represents the complete, sufficient foundation for **Module D (Character Skin & Sprite Modder)**:
+
+| Target Domain | Tool / Methodology | Purpose |
+| :--- | :--- | :--- |
+| **Reverse Engineering Engine** | **REA (`rea-agents@6.9.0`) + Ghidra 12.2** | Shipped binary analysis, PE resources extraction, and asset catalog inspection. |
+| **2D Sprite Profiling** | **AutoSpriteSlicer / Alpha Contour Analysis** | Reads transparency channel; calculates Greatest Common Divisor (GCD) to determine exact cell dimensions ($W_{\text{cell}} \times H_{\text{cell}}$) and ground pivots. |
+| **Unity 3D Models & Textures** | **AssetStudio / UnityPy** | Extracts 3D meshes, skeleton hierarchies, local bounding boxes ($X_{\text{width}}, Y_{\text{height}}, Z_{\text{depth}}$), and UV texture maps ($2048 \times 2048$). |
+| **3D Mesh Geometry & Conformance**| **trimesh / tobj** | Verifies scale conformance and UV island layout before injecting Tripo 3D / Meshy AI assets. |
