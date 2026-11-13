@@ -89,3 +89,17 @@ All major technical, architectural, and design choices made for **Bunny Translat
   - 1-click reading directly from a search query.
   - Complete elimination of pop-ups, redirects, and toxic ad scripts.
   - Zero scraping friction; superior 60 FPS scrolling synchronization.
+
+---
+
+### [ADR-007] Live In-Place Web Streaming with Optional 1-Click Offline Archiving
+* **Date:** 2026-11-13
+* **Status:** Accepted
+* **Context:** Storing full image chapters locally by default wastes gigabytes of disk space. However, users occasionally require offline access for travel or archival.
+* **Decision:**
+  1. Default to **100% In-Place Web Streaming**: The app streams chapter images directly through the ad-blocked WebView2 container, injecting Bunny Glass overlays into the DOM without saving images to disk.
+  2. Cache only text translations and coordinates in SQLite (~5 KB).
+  3. Provide an optional **"Save for Offline"** button that packages chapters and translations into standard `.cbz` archives for offline reading.
+* **Consequences:**
+  - Zero disk clutter for standard daily reading.
+  - Flexibility for travel/offline use on demand.

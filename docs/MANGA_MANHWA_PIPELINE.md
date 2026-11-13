@@ -118,3 +118,20 @@ User Action: "Open Chapter 05"
 5. **Integrated Bunny Glass**:
    - Directly intercepts image elements from the DOM/network stream.
    - Injects synchronized, hoverable English dialogue overlays into the speech bubbles at 60 FPS.
+
+
+---
+
+## 7. Dual Reading Engine: Live Web Streaming vs. Optional Offline Download
+
+### Primary Mode: 100% Zero-Disk Web Streaming
+- **Zero Storage Footprint**: Raw chapter images stream directly into memory from the source website via the ad-blocked WebView2 container. No image files are saved to the user's hard drive.
+- **In-DOM Modification**: Bunny Glass injects translated dialogue elements directly into the webpage's DOM structure at 60 FPS.
+- **Micro SQLite Translation Cache**: Only the parsed text strings and normalized bounding box coordinates (~5 KB per chapter) are stored in SQLite (`bunny_cache.db`). Re-visiting the chapter re-applies translations with **0 API token cost**.
+
+### Secondary Mode: Optional 1-Click "Save for Offline" (.cbz / Folder)
+- For travel, offline commuting, or permanent archiving.
+- Clicking **"Save for Offline"** downloads the chapter images and bundles them into:
+  - An industry-standard `.cbz` archive (Comic Book ZIP).
+  - An embedded `translations.json` metadata ledger.
+- Offline chapters appear in the **Bunny Library** dashboard with offline badges, accessible without an internet connection.
