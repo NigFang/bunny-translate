@@ -93,3 +93,29 @@ Bunny Translate constructs structured prompts and parameter constraints for conn
   ├── Asset Conformance (Resize, Quantize, Re-pack)
   └── In-Game Hot Swap & Restore Tracker
 ```
+
+
+---
+
+## 5. The "Skin-to-Original" Rigging Philosophy (ADR-008)
+
+### Core Principle
+Rather than attempting to generate unrigged 3D meshes from scratch that lack skeleton bones, **Bunny Translate reuses the original game character's native rig (skeleton and bone hierarchy) as the master armature**.
+
+```
+[ Original Game Character ]
+  ├── Master Skeleton / Rig (Bones: Hips, Spine, Arms, Legs) -> KEPT 100% INTACT
+  ├── Game Animations (Walk, Run, Jump, Combat)               -> KEPT 100% INTACT
+  └── Physics & Hitboxes                                      -> KEPT 100% INTACT
+                           │
+                           ▼
+[ AI Texture & Skin Dispatcher (Meshy AI / Tripo 3D) ]
+  ├── User Prompt / Reference Image
+  ├── Injects UV Texture Map directly onto original 3D mesh (text-to-texture)
+  └── Bakes matching PBR channels (Albedo, Normal, Roughness)
+                           │
+                           ▼
+[ Result: 100% Stable Custom Character ]
+  • Plays with all native game animations without glitches or T-pose freezes.
+  • Zero bone rigging knowledge required by the player.
+  • 1-Click zero-destruction restore via `.bak` backups.

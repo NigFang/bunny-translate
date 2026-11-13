@@ -103,3 +103,18 @@ All major technical, architectural, and design choices made for **Bunny Translat
 * **Consequences:**
   - Zero disk clutter for standard daily reading.
   - Flexibility for travel/offline use on demand.
+
+---
+
+### [ADR-008] "Skin-to-Original" Architecture: Reusing Master Rigs for 100% Animation Stability
+* **Date:** 2026-11-13
+* **Status:** Accepted
+* **Context:** Generating full 3D models from scratch produces static unrigged meshes with no skeleton bones. Injecting unrigged models into games leads to animation freezes (T-pose) or game crashes.
+* **Decision:**
+  1. The original game character's internal skeleton rig (bones, hitboxes, and animation controllers) is retained 100% intact.
+  2. The custom generation acts purely as the **visual skin** applied over the master body.
+  3. Uses Meshy AI and Tripo 3D's `text-to-texture` / `image-to-texture` pipelines mapped directly onto the original UV layout, accompanied by normal and roughness map baking.
+* **Consequences:**
+  - Guaranteed 100% animation compatibility across all game engines.
+  - Zero rigging or 3D modeling knowledge required from the player.
+  - Complete elimination of animation deformities, limb stretching, or game crashes.
