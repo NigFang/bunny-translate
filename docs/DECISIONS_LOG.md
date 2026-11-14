@@ -118,3 +118,16 @@ All major technical, architectural, and design choices made for **Bunny Translat
   - Guaranteed 100% animation compatibility across all game engines.
   - Zero rigging or 3D modeling knowledge required from the player.
   - Complete elimination of animation deformities, limb stretching, or game crashes.
+
+---
+
+### [ADR-009] Cross-Agent Synchronization: OpenAI Codex Global Context & Skill Integration
+* **Date:** 2026-11-14
+* **Status:** Accepted
+* **Context:** The project owner uses both Antigravity and OpenAI Codex on their Windows device. Both AI environments must share 100% synchronized project memory, architectural rules, and progress without manual copy-pasting.
+* **Decision:**
+  1. Configured global context injection in `~/.codex/AGENTS.md` containing all project rules, repository paths, Notion links, and module architectures.
+  2. Registered a dedicated custom skill in `~/.codex/skills/bunny-translate/SKILL.md` for on-demand deep context loading inside Codex.
+* **Consequences:**
+  - Any conversation started in OpenAI Codex automatically loads the complete Bunny Translate context.
+  - Zero loss of discussion history or design principles across agent platforms.
