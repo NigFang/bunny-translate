@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1e2230" />
+      <stop offset="60%" stop-color="#10131d" />
+      <stop offset="100%" stop-color="#0a0c13" />
+    </radialGradient>
+
+    <!-- Gold Accent Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae082" />
+      <stop offset="50%" stop-color="#dfa84a" />
+      <stop offset="100%" stop-color="#9a6b22" />
+    </linearGradient>
+
+    <!-- Teal Crystal Gradient -->
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7df9ff" />
+      <stop offset="40%" stop-color="#00e5ff" />
+      <stop offset="100%" stop-color="#00838f" />
+    </linearGradient>
+
+    <!-- White Pearl Ear Gradient -->
+    <linearGradient id="pearlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Inner Ear Pink Accent -->
+    <linearGradient id="innerEarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00b4d8" />
+      <stop offset="100%" stop-color="#0077b6" />
+    </linearGradient>
+
+    <!-- Glowing Drop Shadow -->
+    <filter id="tealGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Emblem Hexagon -->
+  <polygon points="256,16 476,140 476,388 256,500 36,388 36,140" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="6" />
+
+  <!-- Outer Ring Filigree -->
+  <circle cx="256" cy="260" r="195" fill="none" stroke="rgba(223, 168, 74, 0.25)" stroke-width="2" stroke-dasharray="6,8" />
+  <circle cx="256" cy="260" r="185" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
+
+  <!-- Left Floppy Bunny Ear -->
+  <path d="M 230,280 C 190,200 130,140 105,185 C 80,230 145,290 205,310 Z" fill="url(#pearlGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+  <path d="M 205,265 C 175,205 135,175 120,200 C 105,230 145,275 190,290 Z" fill="url(#innerEarGrad)" opacity="0.85" />
+
+  <!-- Right Upright Bunny Ear with Iconic Droop -->
+  <path d="M 270,300 C 275,190 320,60 365,75 C 410,90 380,210 325,320 Z" fill="url(#pearlGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+  <path d="M 285,270 C 290,180 325,100 355,110 C 380,125 360,200 320,285 Z" fill="url(#innerEarGrad)" opacity="0.85" />
+
+  <!-- Gold Ear Ornaments -->
+  <!-- Left Ear Tip Dangling Teardrop Crystal -->
+  <circle cx="100" cy="190" r="4" fill="url(#goldGrad)" />
+  <line x1="100" y1="190" x2="92" y2="215" stroke="url(#goldGrad)" stroke-width="2" />
+  <!-- The Iconic Teal Crystal Gem -->
+  <path d="M 92,215 C 84,228 80,242 92,252 C 104,242 100,228 92,215 Z" fill="url(#tealGrad)" filter="url(#tealGlow)" stroke="url(#goldGrad)" stroke-width="1.5" />
+  <!-- Gem highlight sparkle -->
+  <circle cx="90" cy="235" r="2" fill="#ffffff" />
+
+  <!-- Tiara / Crown Arch over Forehead -->
+  <path d="M 200,320 Q 256,305 312,320 L 310,335 Q 256,322 202,335 Z" fill="url(#goldGrad)" filter="url(#goldGlow)" />
+  <!-- Center Forehead Star Brooch -->
+  <polygon points="256,300 262,315 278,315 265,324 270,339 256,330 242,339 247,324 234,315 250,315" fill="url(#goldGrad)" />
+  <!-- Center Teal Gemstone -->
+  <polygon points="256,307 263,317 256,327 249,317" fill="url(#tealGrad)" filter="url(#tealGlow)" />
+
+  <!-- Subtle Translation Symbol / Compass Mark at Bottom -->
+  <g transform="translate(256, 420)">
+    <circle cx="0" cy="0" r="28" fill="#141824" stroke="url(#goldGrad)" stroke-width="2" />
+    <text x="0" y="8" font-family="'Segoe UI', sans-serif" font-weight="900" font-size="18" fill="url(#tealGrad)" text-anchor="middle" letter-spacing="1">文A</text>
+  </g>
+</svg>

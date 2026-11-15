@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunny Translate - Desktop Application Mockup</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --sidebar-bg: #11151f;
+      --card-bg: #161b26;
+      --card-hover: #1f2636;
+      --accent-gold: #dfa84a;
+      --accent-teal: #00e5ff;
+      --accent-pink: #ff6584;
+      --text: #f0f4fc;
+      --text-muted: #828c9f;
+      --border: #232a3a;
+      --glow-teal: rgba(0, 229, 255, 0.25);
+      --glow-gold: rgba(223, 168, 74, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: #06080b;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    /* Main App Window Shell (Tauri Desktop App Frame) */
+    .app-window {
+      width: 1200px;
+      height: 760px;
+      background: var(--bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 229, 255, 0.08);
+      display: grid;
+      grid-template-columns: 240px 1fr 340px;
+      grid-template-rows: 40px 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Window Titlebar */
+    .window-titlebar {
+      grid-column: 1 / -1;
+      background: rgba(17, 21, 31, 0.95);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+
+    .titlebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .titlebar-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .win-btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .win-close { background: #ff5f56; }
+    .win-min { background: #ffbd2e; }
+    .win-max { background: #27c93f; }
+
+    /* Left Navigation Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      padding: 10px 10px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.15) 0%, rgba(223, 168, 74, 0.08) 100%);
+      color: var(--accent-teal);
+      border-left: 3px solid var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      background: rgba(0,0,0,0.3);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ram-badge {
+      font-size: 0.72rem;
+      color: #34d399;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    /* Center Content Area */
+    .content-area {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Search Header */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px 12px 42px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 15px var(--glow-teal);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      color: var(--text-muted);
+    }
+
+    .trending-tags {
+      display: flex;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .tag:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Featured Banner Card */
+    .banner-card {
+      background: linear-gradient(135deg, #1b2130 0%, #111622 100%);
+      border: 1px solid rgba(223, 168, 74, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .banner-info {
+      max-width: 65%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge-raw {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(255, 101, 132, 0.2);
+      color: var(--accent-pink);
+      border: 1px solid rgba(255, 101, 132, 0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .banner-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .banner-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn-launch {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #0099cc 100%);
+      color: #05101a;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px var(--glow-teal);
+    }
+
+    .btn-launch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Modules Quick Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .module-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .module-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent-teal);
+      transform: translateY(-2px);
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .module-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .module-tag {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(223, 168, 74, 0.15);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .module-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Right Panel: The Mascot Stage */
+    .mascot-panel {
+      background: linear-gradient(180deg, #11151f 0%, #0a0d13 100%);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mascot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .mascot-name-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .mascot-image-viewport {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(223, 168, 74, 0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: all 0.3s ease;
+    }
+
+    /* Dialogue Speech Bubble */
+    .mascot-dialogue {
+      position: absolute;
+      bottom: 12px;
+      left: 10px;
+      right: 10px;
+      background: rgba(13, 17, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent-teal);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      z-index: 20;
+    }
+
+    /* Interactive Pose Switcher */
+    .pose-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10;
+      margin-top: 14px;
+    }
+
+    .pose-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pose-btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pose-btn {
+      flex: 1;
+      background: #181d29;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .pose-btn:hover {
+      background: #232a3a;
+      color: var(--text);
+    }
+
+    .pose-btn.active {
+      background: var(--accent-teal);
+      color: #06111a;
+      border-color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .btn-pet-mode {
+      background: transparent;
+      border: 1px dashed var(--accent-gold);
+      color: var(--accent-gold);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-pet-mode:hover {
+      background: rgba(223, 168, 74, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tauri App Window Shell -->
+  <div class="app-window">
+    
+    <!-- Titlebar -->
+    <div class="window-titlebar">
+      <div class="titlebar-brand">
+        <img src="assets/app_logo.jpg" class="titlebar-icon" alt="Logo">
+        <span>Bunny Translate v1.0.0</span>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted);">
+        ✨ Private Edition • Edge WebView2 • RAM: ~52 MB
+      </div>
+      <div class="window-controls">
+        <div class="win-btn win-min"></div>
+        <div class="win-btn win-max"></div>
+        <div class="win-btn win-close"></div>
+      </div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="nav-group">
+        <div class="nav-label">Navigation</div>
+        <div class="nav-item active">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item">
+          <span>📖</span>
+          <span>Manga & Manhwa</span>
+        </div>
+        <div class="nav-item">
+          <span>🎮</span>
+          <span>Visual Novels</span>
+        </div>
+        <div class="nav-item">
+          <span>🎨</span>
+          <span>Character Skins</span>
+        </div>
+        <div class="nav-item">
+          <span>🔍</span>
+          <span>Bunny Glass (HUD)</span>
+        </div>
+
+        <div class="nav-label" style="margin-top: 10px;">Preferences</div>
+        <div class="nav-item">
+          <span>🔑</span>
+          <span>BYOK API Keys</span>
+        </div>
+        <div class="nav-item">
+          <span>⚙️</span>
+          <span>Settings</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="width: 8px; height: 8px; background: #34d399; border-radius: 50%;"></div>
+        <div style="display: flex; flex-direction: column;">
+          <span style="font-size: 0.78rem; font-weight: 600;">System Ready</span>
+          <span class="ram-badge">RAM: 48.6 MB / BYOK: Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="content-area">
+      <!-- Search Bar -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Type any Manga, Manhwa, or VN title (e.g. Solo Leveling, Steins;Gate)..." value="Solo Leveling">
+      </div>
+
+      <div class="trending-tags">
+        <span>Quick Picks:</span>
+        <span class="tag">Tower of God</span>
+        <span class="tag">One Piece</span>
+        <span class="tag">Omniscient Reader</span>
+        <span class="tag">Fate/stay night</span>
+      </div>
+
+      <!-- Featured Chapter / Active Reading -->
+      <div class="banner-card">
+        <div class="banner-info">
+          <span class="badge-raw">RAW Available • Chapter 151</span>
+          <h2 class="banner-title">Solo Leveling (나 혼자만 레벨업)</h2>
+          <p class="banner-desc">Stream raw Korean chapters live with zero ads, zero downloads, and synchronized 60 FPS Bunny Glass English overlays.</p>
+        </div>
+        <button class="btn-launch" onclick="alert('Launching Ad-Blocked Viewer with Bunny Glass Overlay...')">
+          <span>▶</span>
+          <span>Read Raw (Stream)</span>
+        </button>
+      </div>
+
+      <!-- Core Modules Grid -->
+      <div class="module-grid">
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-name">👓 Bunny Glass HUD</span>
+            <span class="module-tag">Active</span>
+          </div>
+          <p class="module-desc">Click-through Win32 transparent overlay for running Japanese games & raw web comics. Press Ctrl + Space to snap.</p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-name">🎨 Character Skin Swapper</span>
+            <span class="module-tag">Module D</span>
+          </div>
+          <p class="module-desc">"Skin-to-Original" auto-modder. Preserves original skeleton rigs & aligns 2D walk cycles with 1-click restore.</p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-name">🛡️ Rust AdBlock Engine</span>
+            <span class="module-tag">EasyList</span>
+          </div>
+          <p class="module-desc">Blocks 100% of malicious pop-ups, crypto-miners, and redirects on raw manga websites automatically.</p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-name">💾 Offline .CBZ Archiver</span>
+            <span class="module-tag">Optional</span>
+          </div>
+          <p class="module-desc">Download and package complete chapters with translations into portable .cbz files for offline flights.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Mascot Companion Panel -->
+    <div class="mascot-panel">
+      <div class="mascot-header">
+        <div class="mascot-name-badge">
+          <span>🐰</span>
+          <span>Bunny Companion</span>
+        </div>
+        <span style="font-size: 0.7rem; background: rgba(0, 229, 255, 0.15); color: var(--accent-teal); padding: 2px 6px; border-radius: 10px; font-weight: 700;">LIVE</span>
+      </div>
+
+      <!-- Mascot Image Viewport -->
+      <div class="mascot-image-viewport">
+        <img id="mascotImg" src="assets/mascot_idle.jpg" class="mascot-img" alt="Mascot">
+        
+        <!-- Reactive Dialogue Bubble -->
+        <div class="mascot-dialogue" id="mascotText">
+          "Welcome back, Master! I have Solo Leveling Chapter 151 ready to stream, or we can mod custom character skins whenever you'd like~"
+        </div>
+      </div>
+
+      <!-- Interactive Pose Switcher -->
+      <div class="pose-selector">
+        <span class="pose-label">Mascot State Reaction Preview:</span>
+        <div class="pose-btn-group">
+          <button class="pose-btn active" onclick="setMascotPose('idle')">Idle</button>
+          <button class="pose-btn" onclick="setMascotPose('excited')">Success</button>
+          <button class="pose-btn" onclick="setMascotPose('stretch')">Relax</button>
+        </div>
+
+        <button class="btn-pet-mode" onclick="alert('Popping Bunny Companion out into a floating transparent desktop pet window!')">
+          ✨ Detach as Floating Desktop Pet
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const mascotData = {
+      idle: {
+        src: 'assets/mascot_idle.jpg',
+        text: '"Welcome back, Master! I have Solo Leveling Chapter 151 ready to stream, or we can mod custom character skins whenever you\'d like~"'
+      },
+      excited: {
+        src: 'assets/mascot_excited.jpg',
+        text: '"Yay! Chapter 151 translation completed in 1.4 seconds! The speech bubbles are floating live on your screen right now~"'
+      },
+      stretch: {
+        src: 'assets/mascot_stretch.jpg',
+        text: '"Whew~ You\'ve been reading for 45 minutes! Don\'t forget to rest your eyes for a moment, Master."'
+      }
+    };
+
+    function setMascotPose(pose) {
+      document.querySelectorAll('.pose-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const data = mascotData[pose];
+      const img = document.getElementById('mascotImg');
+      const text = document.getElementById('mascotText');
+
+      img.style.opacity = '0.4';
+      setTimeout(() => {
+        img.src = data.src;
+        text.textContent = data.text;
+        img.style.opacity = '1';
+      }, 150);
+    }
+  </script>
+</body>
+</html>
