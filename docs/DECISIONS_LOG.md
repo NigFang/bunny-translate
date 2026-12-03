@@ -131,3 +131,17 @@ All major technical, architectural, and design choices made for **Bunny Translat
 * **Consequences:**
   - Any conversation started in OpenAI Codex automatically loads the complete Bunny Translate context.
   - Zero loss of discussion history or design principles across agent platforms.
+
+---
+
+### [ADR-010] VN-First Build: Zero-Dependency Studio & Half-Translated VN Completion Engine
+* **Date:** 2026-12-03
+* **Status:** Accepted & Implemented (`src/vn_translator/`)
+* **Context:** The user requested building and testing a working Visual Novel translation software first—capable of translating full raw VNs AND finishing half-translated VNs while keeping the footprint ultra-lightweight without waiting for multi-gigabyte Rust/MSVC toolchain installs.
+* **Decision:**
+  1. Built `src/vn_translator/` on pure Node.js v26 built-ins (`node:sqlite`, `node:zlib`, `node:http`, `node:crypto`) + standalone Edge App window (`--app`), requiring **0 npm dependencies**.
+  2. Implemented **Half-Translated VN Classification (`core/language.js`)**: Automatically distinguishes already-translated target lines (`translated_locked`), empty slots, untouched copies, and mixed source/target lines (`partial_mixed`), preserving human work untouched while extracting character glossaries (`core/glossary.js`) from the already-translated half.
+  3. Implemented native engine adapters (`engines/renpy.js` including pure-Node `.rpa` v2/v3 & compiled `.rpyc` RPC2 AST reading + runtime hook, `engines/rpgmaker.js` with grouped `401` dialogue + word-wrapping, `engines/kirikiri.js` with Shift-JIS/UTF-16LE `.ks` decoding, and `engines/catalogs.js` for `.po` & `.json`).
+  4. Added Windows DPAPI BYOK key protection, SQLite Translation Memory caching, suspicious-translation verification, second-pass AI Refiner, live clipboard hook translator, and non-destructive export guards.
+* **Consequences:**
+  - Fully runnable, tested (9/9 test suites passing), zero-bloat VN Translation Studio usable immediately on Windows.

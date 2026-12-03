@@ -5,9 +5,10 @@ __pycache__/
 *.pyc
 
 # Local cache & data
+storage/*.db
+storage/*.db-wal
+storage/*.db-shm
 storage/cache.db
-storage/cache.db-wal
-storage/cache.db-shm
 Library/
 logs/
 *.log
